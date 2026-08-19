@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="GATE CORE TEST — Prepare. Practice. Perform.">
+<title>GATE CORE TEST</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+:root{--blue:#2563eb;--dark:#0f172a;--muted:#64748b;--light:#f8fafc}
+body{font-family:Inter,Arial,sans-serif;color:#334155;line-height:1.6}
+a{text-decoration:none;color:inherit}.container{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid #e2e8f0;backdrop-filter:blur(10px)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:21px;color:var(--dark)}.logo span{color:var(--blue)}
+nav{display:flex;gap:26px;font-weight:700;color:#475569}nav a:hover{color:var(--blue)}
+.menu{display:none;font-size:28px;cursor:pointer}.btn{display:inline-block;padding:13px 22px;border-radius:9px;font-weight:800;border:0;cursor:pointer}
+.primary{background:var(--blue);color:white}.primary:hover{background:#1d4ed8}.outline{border:2px solid white;color:white}
+.hero{min-height:620px;display:flex;align-items:center;background:radial-gradient(circle at 85% 20%,#2563eb25,transparent 32%),linear-gradient(135deg,#eff6ff,#fff 65%)}
+.hero-inner{max-width:780px}.badge{display:inline-block;background:#dbeafe;color:#1d4ed8;padding:7px 13px;border-radius:99px;font-weight:800;font-size:14px;margin-bottom:18px}
+h1{font-size:clamp(48px,7vw,78px);line-height:1.02;color:var(--dark);letter-spacing:-3px;margin-bottom:20px}h1 span{color:var(--blue)}
+.hero p{font-size:19px;color:var(--muted);max-width:680px;margin-bottom:28px}.actions{display:flex;gap:10px;flex-wrap:wrap}
+.stats{margin-top:-42px;position:relative}.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);background:white;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 15px 45px #0f172a18;overflow:hidden}
+.stat{text-align:center;padding:27px;border-right:1px solid #e2e8f0}.stat:last-child{border:0}.stat h3{font-size:29px;color:var(--blue)}.stat p{font-weight:700;color:var(--muted)}
+section{padding:88px 0}.light{background:var(--light)}.title{text-align:center;margin-bottom:46px}.title small{color:var(--blue);font-weight:900;text-transform:uppercase;letter-spacing:1px}.title h2{font-size:38px;color:var(--dark);margin:8px 0}.title p{color:var(--muted);max-width:650px;margin:auto}
+.about-grid,.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.about h2,.contact h2{font-size:39px;color:var(--dark);margin-bottom:17px}.about p,.contact-info>p{color:var(--muted);margin-bottom:16px}
+.info-card{background:white;padding:38px;border-radius:18px;box-shadow:0 15px 40px #0f172a12}.icon{font-size:28px;background:#dbeafe;width:58px;height:58px;border-radius:13px;display:grid;place-items:center;margin-bottom:18px}.info-card h3{font-size:23px;color:var(--dark);margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{padding:30px;border:1px solid #e2e8f0;border-radius:16px;transition:.25s;background:white}.card:hover{transform:translateY(-6px);box-shadow:0 15px 35px #0f172a12}.card h3{color:var(--dark);margin-bottom:8px}.card p{color:var(--muted)}
+.tests{background:var(--dark)}.tests .title h2{color:white}.tests .title p{color:#94a3b8}.test-card{background:#1e293b;border:1px solid #334155;padding:29px;border-radius:16px;color:white}.test-card p{color:#94a3b8;margin:8px 0 18px}.meta{display:flex;justify-content:space-between;color:#cbd5e1;font-size:14px;margin-bottom:20px}
+.mission{background:#eff6ff;text-align:center}.mission-box{max-width:850px;margin:auto}.mission h2{font-size:42px;color:var(--dark);margin-bottom:15px}.mission p{color:var(--muted);font-size:18px}.tagline{color:var(--blue);font-size:25px;font-weight:900;margin-top:22px}
+.contact-item{display:flex;gap:14px;align-items:center;margin:20px 0}.contact-item .icon{margin:0;width:48px;height:48px}.contact-item h4{color:var(--dark)}.contact-item p{color:var(--muted)}
+.form{background:var(--light);padding:32px;border:1px solid #e2e8f0;border-radius:18px}.group{margin-bottom:17px}.group label{display:block;font-weight:800;color:var(--dark);margin-bottom:6px}.group input,.group textarea{width:100%;padding:13px;border:1px solid #e2e8f0;border-radius:8px;font:inherit;outline:none;background:white}.group textarea{min-height:125px;resize:vertical}.form button{width:100%}
+footer{background:#020617;color:#94a3b8;padding:32px 0}.footer{display:flex;justify-content:space-between;gap:20px;align-items:center}.flogo{color:white;font-size:20px;font-weight:900}.flogo span{color:#60a5fa}.footer-links{display:flex;gap:18px}.footer-links a:hover{color:white}
+
+.subject-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.subject-card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:25px;position:relative;overflow:hidden;transition:.25s}
+.subject-card:hover{transform:translateY(-5px);border-color:#60a5fa}
+.subject-no{font-size:13px;font-weight:900;color:#93c5fd;letter-spacing:1px;margin-bottom:8px}
+.subject-card h3{color:white;font-size:20px;margin-bottom:9px}
+.subject-card p{color:#94a3b8;margin-bottom:13px;font-size:14px}
+.subject-card .topics{color:#cbd5e1;font-size:13px;line-height:1.7;margin-bottom:18px}
+.subject-card .btn{width:100%}
+.subject-panel{display:none;margin-top:30px;background:white;color:#334155;border-radius:16px;padding:28px;box-shadow:0 15px 40px #0004}
+.subject-panel.open{display:block}
+.panel-head{display:flex;justify-content:space-between;align-items:start;border-bottom:1px solid #e2e8f0;padding-bottom:18px;margin-bottom:20px}
+.panel-head small{color:#2563eb;font-weight:900;text-transform:uppercase}
+.panel-head h3{color:#0f172a;font-size:28px}
+#closePanel{border:0;background:#f1f5f9;border-radius:50%;width:38px;height:38px;font-size:25px;cursor:pointer}
+.topic-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 20px;margin-bottom:24px}
+.topic-item{padding:12px 14px;background:#f8fafc;border-left:3px solid #2563eb;border-radius:6px}
+.subject-panel .start-subject{margin-top:5px}
+
+
+.mt-pyq{background:#f8fafc}
+.year-toolbar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:white;border:1px solid #e2e8f0;border-radius:14px;padding:18px;margin-bottom:20px}
+.year-toolbar select{padding:12px 14px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:white;color:#0f172a}
+.mt-all,.mt-ghost{background:white;color:#334155;border:1px solid #cbd5e1}
+.mt-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.mt-stat{background:white;border:1px solid #e2e8f0;border-radius:12px;padding:18px;text-align:center}
+.mt-stat strong{display:block;font-size:24px;color:#2563eb}
+.mt-quiz,.mt-result{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:28px;box-shadow:0 12px 35px #0f172a12}
+.mt-qtop{display:flex;justify-content:space-between;color:#64748b;font-weight:700;margin-bottom:12px}
+.mt-progress{height:7px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-bottom:24px}
+.mt-progress div{height:100%;width:0;background:#2563eb;transition:.25s}
+.mt-year{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:99px;padding:5px 10px;font-size:13px;font-weight:900;margin-bottom:12px}
+.mt-question{font-size:19px;line-height:1.55;color:#0f172a;font-weight:700;margin-bottom:20px}
+.mt-option{width:100%;text-align:left;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:13px 15px;margin-bottom:10px;cursor:pointer;font:inherit;color:#334155}
+.mt-option:hover{border-color:#93c5fd}
+.mt-option.selected{border-color:#2563eb;background:#eff6ff}
+.mt-nat{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;margin-bottom:15px}
+.mt-actions{display:flex;justify-content:space-between;margin-top:18px}
+.mt-score{text-align:center;font-size:45px;font-weight:900;color:#16a34a}
+.mt-result{text-align:center}
+.mt-result p{color:#64748b;margin-bottom:20px}
+#mtReview{text-align:left;margin-top:25px}
+.mt-review{border-top:1px solid #e2e8f0;padding:15px 0}
+.mt-review b{color:#0f172a}
+.mt-ok{color:#16a34a;font-weight:800}.mt-bad{color:#dc2626;font-weight:800}
+.hidden{display:none!important}
+
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.about-grid,.contact-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.mt-summary{grid-template-columns:1fr}.mt-actions{gap:10px}.mt-actions .btn{flex:1}.subject-grid,.topic-list{grid-template-columns:1fr}.panel-head h3{font-size:23px}nav{display:none;position:absolute;top:72px;left:0;width:100%;background:white;flex-direction:column;padding:22px;text-align:center;border-bottom:1px solid #e2e8f0}nav.open{display:flex}.menu{display:block}.nav .primary{display:none}.hero{min-height:580px}h1{font-size:49px}.stats-grid,.cards{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid #e2e8f0}.stat:last-child{border-bottom:0}.footer{flex-direction:column;text-align:center}.footer-links{flex-wrap:wrap;justify-content:center}.title h2,.about h2,.contact h2,.mission h2{font-size:32px}section{padding:65px 0}}
+</style>
+</head>
+<body>
+<header><div class="container nav">
+<a class="logo" href="#home">GATE <span>CORE TEST</span></a>
+<nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#offers">What We Offer</a><a href="#tests">Tests</a><a href="#contact">Contact</a></nav>
+<a class="btn primary" href="#tests">Start Test</a><div class="menu" id="menu">☰</div>
+</div></header>
+
+<main>
+<section class="hero" id="home"><div class="container"><div class="hero-inner">
+<div class="badge">🎯 GATE Exam Preparation Platform</div>
+<h1>Prepare.<br><span>Practice.</span><br>Perform.</h1>
+<p>GATE CORE TEST is a dedicated platform designed to help GATE aspirants prepare smarter, practice consistently, and evaluate their performance through quality online tests and assessments.</p>
+<div class="actions"><a class="btn primary" href="#tests">Explore Tests →</a><a class="btn outline" href="#about">Learn More</a></div>
+</div></div></section>
+
+<div class="stats"><div class="container"><div class="stats-grid">
+<div class="stat"><h3>GATE</h3><p>Focused Preparation</p></div><div class="stat"><h3>100%</h3><p>Exam Oriented</p></div><div class="stat"><h3>24/7</h3><p>Practice Anytime</p></div>
+</div></div></div>
+
+<section class="light" id="about"><div class="container"><div class="title"><small>About Us</small><h2>Built for GATE Aspirants</h2><p>Focused testing and practice to help you move closer to your GATE goals.</p></div>
+<div class="about-grid"><div class="about"><h2>Smarter Preparation Starts With Better Practice.</h2><p><strong>GATE CORE TEST</strong> is a dedicated platform designed to help GATE aspirants prepare smarter, practice consistently, and evaluate their performance through quality online tests and assessments.</p><p>Our goal is to provide students with a focused and exam-oriented testing experience that helps them understand their strengths, identify areas for improvement, and build confidence for the GATE examination.</p></div>
+<div class="info-card"><div class="icon">🚀</div><h3>Our Goal</h3><p>To provide GATE aspirants with an effective, reliable and user-friendly platform for continuous test practice and performance improvement.</p></div></div></div></section>
+
+<section id="offers"><div class="container"><div class="title"><small>What We Offer</small><h2>Everything You Need to Practice</h2><p>Build your preparation through focused practice, testing and performance evaluation.</p></div>
+<div class="cards">
+<div class="card"><div class="icon">📝</div><h3>GATE-Focused Tests</h3><p>Take online tests and mock tests designed around GATE examination preparation.</p></div>
+<div class="card"><div class="icon">📚</div><h3>Practice Questions</h3><p>Practice quality questions to strengthen concepts and improve exam readiness.</p></div>
+<div class="card"><div class="icon">📊</div><h3>Performance Evaluation</h3><p>Evaluate your performance and identify areas that need more attention.</p></div>
+<div class="card"><div class="icon">⚡</div><h3>Improve Speed</h3><p>Regular timed practice helps improve accuracy, speed and confidence.</p></div>
+<div class="card"><div class="icon">🎯</div><h3>Exam Oriented</h3><p>Stay focused on the type of preparation required for the GATE examination.</p></div>
+<div class="card"><div class="icon">💻</div><h3>Simple Experience</h3><p>A clean and user-friendly testing experience that keeps preparation distraction-free.</p></div>
+</div></div></section>
+
+<section class="tests" id="tests">
+<div class="container">
+<div class="title">
+<small>CH GATE 2027 — Subject Wise Tests</small>
+<h2>Choose Your Subject</h2>
+<p>Practice subject-wise according to the official GATE 2027 Chemical Engineering syllabus. Select a subject to view its topics and start your preparation.</p>
+</div>
+
+<div class="subject-grid">
+
+<div class="subject-card"><div class="subject-no">01</div><h3>Engineering Mathematics</h3><p>Linear Algebra, Calculus, Differential Equations, Complex Variables, Probability & Statistics, AI/ML and Numerical Methods.</p><div class="topics">Matrix Algebra • Calculus • Differential Equations • Probability • AI/ML • Numerical Methods</div><button class="btn primary subject-btn" data-subject="Engineering Mathematics">View Topics</button></div>
+
+<div class="subject-card"><div class="subject-no">02</div><h3>Process Calculations</h3><p>Mass and energy balances, multiphase and reacting systems, recycle, bypass, purge and degree of freedom analysis.</p><div class="topics">Mass Balance • Energy Balance • Recycle • Purge • Gibbs Phase Rule</div><button class="btn primary subject-btn" data-subject="Process Calculations">View Topics</button></div>
+
+<div class="subject-card"><div class="subject-no">03</div><h3>Thermodynamics</h3><p>Laws of thermodynamics, properties of mixtures, phase equilibria and chemical reaction equilibrium.</p><div class="topics">Thermodynamic Laws • Fugacity • Activity • VLE • Reaction Equilibrium</div><button class="btn primary subject-btn" data-subject="Thermodynamics">View Topics</button></div>
+
+<div class="subject-card"><div class="subject-no">04</div><h3>Fluid Mechanics & Mechanical Operations</h3><p>Fluid flow, pipe systems, pumps, boundary layers, particle technology, filtration and mixing.</p><div class="topics">Fluid Statics • Bernoulli • Pumps • Turbulence • Settling • Filtration</div><button class="btn primary subject-btn" data-subject="Fluid Mechanics & Mechanical Operations">View Topics</button></div>
+
+<div class="subject-card"><div class="subject-no">05</div><h3>Heat Transfer</h3><p>Conduction, convection, radiation, heat exchangers, boiling, condensation and evaporation.</p><div class="topics">Conduction • Convection • Radiation • Heat Exchangers • Evaporators</div><button class="btn primary subject-btn" data-subject="Heat Transfer">View Topics</button></div>
+
+<div class="subject-card"><div class="subject-no">06</div><h3>Mass Transfer</h3><p>Diffusion, mass transfer coefficients, stage operations and design fundamentals of separation processes.</p><div class="topics">Fick's Laws • Distillation • Absorption • Extraction • Drying • Membranes</div><button class="btn primary subject-btn" data-subject="Mass Transfer">View Topics</button></div>
+
+<div class="subject-card"><div class="subject-no">07</div><h3>Chemical Reaction Engineering</h3><p>Reaction kinetics, ideal and non-ideal reactors, catalysis, diffusion and catalyst deactivation.</p><div class="topics">Kinetics • CSTR/PFR • RTD • Enzyme Reactions • Catalysis</div><button class="btn primary subject-btn" data-subject="Chemical Reaction Engineering">View Topics</button></div>
+
+<div class="subject-card"><div class="subject-no">08</div><h3>Instrumentation & Process Control</h3><p>Measurement, process modelling, transfer functions, controllers, stability and advanced control.</p><div class="topics">Sensors • P&ID • Transfer Functions • PID • Stability • Cascade Control</div><button class="btn primary subject-btn" data-subject="Instrumentation & Process Control">View Topics</button></div>
+
+<div class="subject-card"><div class="subject-no">09</div><h3>Plant Design & Economics</h3><p>Cost estimation, depreciation, economic evaluation, optimization, equipment sizing and scheduling.</p><div class="topics">Cost Estimation • ROI • Payback • DCF • Optimization • Scheduling</div><button class="btn primary subject-btn" data-subject="Plant Design & Economics">View Topics</button></div>
+
+<div class="subject-card"><div class="subject-no">10</div><h3>Chemical Technology</h3><p>Inorganic chemicals, fertilizers, natural products, petroleum refining, petrochemicals and polymers.</p><div class="topics">Sulfuric Acid • Ammonia • Urea • Refining • Petrochemicals • Polymers</div><button class="btn primary subject-btn" data-subject="Chemical Technology">View Topics</button></div>
+
+</div>
+
+<div class="subject-panel" id="subjectPanel">
+<div class="panel-head"><div><small>Selected Subject</small><h3 id="panelTitle">Subject Topics</h3></div><button id="closePanel">×</button></div>
+<div id="panelContent"></div>
+<button class="btn primary start-subject">Start Subject Test</button>
+</div>
+
+</div>
+</section>
+
+
+<section class="mt-pyq" id="mass-transfer-pyq">
+<div class="container">
+<div class="title">
+<small>Mass Transfer • 1 Mark Questions</small>
+<h2>Year-Wise Previous Questions</h2>
+<p>Practice the Mass Transfer 1-mark questions year by year. Choose a year, answer the questions, and check your score.</p>
+</div>
+
+<div class="year-toolbar">
+  <label for="mtYear"><strong>Select Year</strong></label>
+  <select id="mtYear"></select>
+  <button class="btn primary" id="mtStart">Start Year</button>
+  <button class="btn mt-all" id="mtAll">All Available Years</button>
+</div>
+
+<div class="mt-summary" id="mtSummary"></div>
+
+<div class="mt-quiz hidden" id="mtQuiz">
+  <div class="mt-qtop"><span id="mtLabel"></span><span id="mtCount"></span></div>
+  <div class="mt-progress"><div id="mtProgress"></div></div>
+  <div class="mt-year" id="mtQYear"></div>
+  <div class="mt-question" id="mtQuestion"></div>
+  <div id="mtOptions"></div>
+  <input id="mtNat" class="mt-nat hidden" type="number" step="any" placeholder="Enter your numeric answer">
+  <div class="mt-actions">
+    <button class="btn mt-ghost" id="mtQuit">Quit</button>
+    <button class="btn primary" id="mtNext" disabled>Next</button>
+  </div>
+</div>
+
+<div class="mt-result hidden" id="mtResult">
+  <div class="mt-score" id="mtScore"></div>
+  <p id="mtScoreText"></p>
+  <button class="btn primary" id="mtRetry">Retry</button>
+  <button class="btn mt-ghost" id="mtBack">Back to Years</button>
+  <div id="mtReview"></div>
+</div>
+</div>
+</section>
+
+<section class="mission"><div class="container mission-box"><h2>Our Mission</h2><p>Our mission is to support GATE aspirants with effective test practice and reliable learning resources so they can approach the examination with better preparation and confidence.</p><div class="tagline">Prepare. Practice. Perform.</div><p>— GATE CORE TEST</p></div></section>
+
+<section id="contact"><div class="container"><div class="contact-grid"><div class="contact-info"><h2>Let's Connect</h2><p>Have a question about GATE CORE TEST? Get in touch with us.</p>
+<div class="contact-item"><div class="icon">📞</div><div><h4>Phone</h4><p>8299283887</p></div></div>
+<div class="contact-item"><div class="icon">✉️</div><div><h4>Email</h4><p>gct2006@gmail.com</p></div></div>
+</div>
+<form class="form" id="form"><div class="group"><label>Name</label><input required placeholder="Enter your name"></div><div class="group"><label>Email</label><input type="email" required placeholder="Enter your email"></div><div class="group"><label>Message</label><textarea required placeholder="Write your message..."></textarea></div><button class="btn primary">Send Message</button></form>
+</div></div></section>
+</main>
+
+<footer><div class="container footer"><div class="flogo">GATE <span>CORE TEST</span></div><div>© <span id="year"></span> GATE CORE TEST. All Rights Reserved.</div><div class="footer-links"><a href="#home">Home</a><a href="#about">About</a><a href="#tests">Tests</a><a href="#contact">Contact</a></div></div></footer>
+
+<script>
+const menu=document.getElementById('menu'),nav=document.getElementById('nav');
+menu.onclick=()=>nav.classList.toggle('open');
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+document.getElementById('year').textContent=new Date().getFullYear();
+const subjectTopics = {
+"Engineering Mathematics":["Linear Algebra — Matrix algebra; systems of linear equations; eigenvalues and eigenvectors","Calculus — functions, limits, continuity, differentiability, Taylor series, MVT, integrals, partial/total derivatives, extrema, vector calculus and integral theorems","Differential Equations — first-order linear/nonlinear equations, higher-order equations, Cauchy/Euler equations, IVPs/BVPs, Laplace transforms and PDE solutions","Complex Variables — complex numbers and polar form","Probability & Statistics — probability, sampling theorems, conditional probability, mean/median/mode/standard deviation, random variables and Poisson/Normal/Binomial distributions","Fundamentals of AI/ML — Linear Regression and PCA","Numerical Methods — algebraic equations, trapezoidal/Simpson integration, ODE methods and finite-difference PDE methods"],
+"Process Calculations":["Steady and unsteady-state mass and energy balances","Multiphase and multicomponent systems","Reacting and non-reacting systems","Tie components","Recycle, bypass and purge calculations","Gibbs phase rule","Degree of freedom analysis"],
+"Thermodynamics":["Laws of thermodynamics","Open and closed systems","Entropy and chemical potential","Equations of state and residual properties","Partial molar properties, fugacity, excess properties and activity coefficients","Phase equilibria and VLE prediction","Chemical reaction equilibrium"],
+"Fluid Mechanics & Mechanical Operations":["Newtonian and non-Newtonian fluids","Fluid statics and surface tension","Fluid kinematics and continuity equation","Equation of motion and mechanical energy equation","Friction factors, dimensional analysis and similitude","Euler equation and pipe flow","Bernoulli equation and flow meters","Pumps and turbulent flow","Boundary layer theory and flow past immersed bodies","Packed/fluidized beds, particle size, settling, centrifuges, cyclones, filtration, agitation and mixing"],
+"Heat Transfer":["Energy equation","Steady and unsteady heat conduction","Convection and radiation","Thermal boundary layer and heat transfer coefficients","Boiling, condensation and evaporation","Heat exchangers and evaporators","Double-pipe and shell-and-tube heat exchanger design","Single and multiple-effect evaporator design"],
+"Mass Transfer":["Fick's laws and molecular diffusion","Mass transfer coefficients","Film, penetration and surface renewal theories","Momentum, heat and mass transfer analogies","Stage-wise and continuous contacting and efficiencies","HTU and NTU concepts","Distillation, absorption, leaching and liquid-liquid extraction","Drying, humidification and dehumidification","Adsorption and membrane separations"],
+"Chemical Reaction Engineering":["Reaction-rate theories","Homogeneous reaction kinetics and kinetic-data interpretation","Single and multiple reactions in ideal reactors","Enzyme kinetics — Michaelis-Menten and Monod models","Non-ideal reactors, RTD and single-parameter model","Non-isothermal reactors","Heterogeneous catalytic kinetics","Diffusion effects in catalysis","Catalyst deactivation"],
+"Instrumentation & Process Control":["Measurement of process variables","Sensors and transducers","P&ID equipment symbols","Process modelling and linearization","State-space models","Transfer functions and dynamic responses","Inverse response systems and process reaction curve","P, PI and PID controller modes","Control valves","Closed-loop stability and frequency response","Controller tuning, cascade and feed-forward control"],
+"Plant Design & Economics":["Process economics and cost estimation","Depreciation and total annualized cost","Cost indices, rate of return and payback period","Discounted cash flow","Optimization in process design","Sizing of heat exchangers and multistage contactors","Batch plant scheduling"],
+"Chemical Technology":["Inorganic chemical industries — synthesis gas, sulfuric acid, phosphoric acid and chlor-alkali","Fertilizers — ammonia and urea","Natural products — pulp and paper, sugar and ethanol","Petroleum refining and petrochemicals — ethylbenzene, styrene and ethylene oxide","Polymerization industries — polyethylene and polyester"]
+};
+
+const panel=document.getElementById('subjectPanel');
+const panelTitle=document.getElementById('panelTitle');
+const panelContent=document.getElementById('panelContent');
+document.querySelectorAll('.subject-btn').forEach(btn=>{
+  btn.onclick=()=>{
+    const subject=btn.dataset.subject;
+    panelTitle.textContent=subject;
+    panelContent.innerHTML='<div class="topic-list">'+subjectTopics[subject].map(t=>'<div class="topic-item">✓ '+t+'</div>').join('')+'</div>';
+    panel.classList.add('open');
+    panel.scrollIntoView({behavior:'smooth',block:'center'});
+  };
+});
+document.getElementById('closePanel').onclick=()=>panel.classList.remove('open');
+document.querySelector('.start-subject').onclick=()=>alert('Subject test system is ready to be connected. The selected subject is: '+panelTitle.textContent);
+
+document.getElementById('form').onsubmit=e=>{e.preventDefault();alert('Thank you! Your message has been received.');e.target.reset()};
+
+/* ================= MASS TRANSFER 1-MARK YEAR-WISE ================= */
+const MT = {
+2000:[
+ {q:"The absorption factor is defined as:",o:["L / mG","G / mL","mL / G","LG / m"],a:0},
+ {q:"At 750 K and 1 atm, the approximate value of the Schmidt number for air is:",o:["0.01","0.1","1","10"],a:1}
+],
+2001:[
+ {q:"For gas absorption, the height of a transfer unit based on the gas phase is given by:",o:["G / (FG·a)","FG / (G·a)","G·a / FG","L / (FG·G)"],a:0},
+ {q:"The surface renewal frequency in Danckwerts' model of mass transfer is given by:",o:["√(kL²·DA)","kL²·DA","kL² / DA","kL / DA²"],a:2}
+],
+2002:[
+ {q:"The Reynolds analogy for momentum, heat and mass transfer is best applicable for:",o:["Gases in turbulent flow","Gases in laminar flow","Liquids in turbulent flow","Liquids and gases in laminar flow"],a:0},
+ {q:"The dimensionless group in mass transfer that is equivalent to the Prandtl number in heat transfer is:",o:["Nusselt number","Sherwood number","Schmidt number","Stanton number"],a:2}
+],
+2003:[
+ {q:"Component A is diffusing in a medium B. The flux NA relative to a stationary point is equal to the flux due to molecular diffusion if:",o:["Diffusion of A is in stagnant medium B","Mass transfer is accompanied by reaction","Molecular mean free path is high","There is equimolar counter-diffusion"],a:3},
+ {q:"The diffusion coefficient, in m²/s, of acetic acid in benzene (liquid in liquid) is:",o:["2.09×10⁻⁴","2.09×10⁻⁵","2.09×10⁻⁹","2.09×10⁻¹²"],a:2}
+],
+2004:[
+ {q:"Acetone is removed from air in an isothermal dilute absorber using pure water as solvent. Incoming air contains 5 mol% acetone. Design equation: N+2 = 6·log(Yin/Yout). For 98% recovery of acetone, the minimum number of trays required is:",o:["1","8","9","10"],a:2},
+ {q:"For pure aniline evaporating through a stagnant-air film, the rate of evaporation is 2.97×10⁻⁴. Its units are:",o:["mol/s","mol/(m²·s)","mol/(cm²·s)","kmol/(m²·s)"],a:3},
+ {q:"For the same aniline evaporation problem, the numerical value of the mass transfer coefficient is 7.4×10⁻³. Its units are:",o:["m/s","cm/s","mol/(m²·s·Pa)","kmol/(m²·s·Pa)"],a:0}
+],
+2005:[
+ {q:"The ratio of the diffusion coefficients in a gas to that in a liquid is of the order of:",o:["10⁵","10⁻⁵","10⁻²","10²"],a:0},
+ {q:"Match the mass transfer coefficient variations: Film theory, Penetration theory, Boundary layer theory.",o:["P-1, Q-2, R-3","P-2, Q-1, R-3","P-1, Q-3, R-2","P-3, Q-2, R-1"],a:2}
+],
+2006:[
+ {q:"An ideal single-stage extraction process treats 100 mol/s of an organic feed, reducing solute from 0.5 to 0.1 mol%. Pure solvent S is used. To reduce the solvent requirement by half for the same separation:",o:["Add one more ideal co-current stage","Use another pure solvent S* whose partition coefficient is twice that of S","Use solvent S containing 0.02 mole fraction of the solute","Double the residence time of solvent S in the contactor"],a:1}
+],
+2007:[
+ {q:"Benzene in an air-benzene mixture is to be reduced from 5.2 mol% in the feed to 0.5 mol% by contacting with wash oil in a multistage countercurrent gas absorber. If Y*=X, the number of equilibrium stages required is:",o:["12","10","8","6"],a:2},
+ {q:"Steady one-dimensional diffusion of water vapour occurs from the surface of water into surrounding air. The governing equation for the concentration profile is:",o:["d/dz[r²·(C·DWA/(1−xW))·dxW/dz] = 0","d/dz[(C·DWA/(1−xW))·dxW/dz] = 0","d/dz[r·(C·DWA/(1−xW))·dxW/dz] = 0","d/dz[r·C·DWA·dxW/dz] = 0"],a:0}
+],
+2008:[
+ {q:"In a countercurrent gas absorber, both operating and equilibrium relations are linear. To increase the absorption factor:",o:["The liquid flow rate should decrease","The gas flow rate should increase","The slope of the equilibrium line should increase","The slope of the equilibrium line should decrease"],a:3},
+ {q:"For a thin liquid film absorbing a sparingly soluble gas, the average mass transfer coefficient kC,avg was calculated. Which topic does this problem test?",o:["Mass transfer coefficient in falling films","Only heat conduction","Only fluid statics","Only phase rule"],a:0}
+],
+2009:[
+ {q:"The ratio of liquid to gas flow rate in a countercurrent gas absorption column is increased, other conditions identical. Which statement is true?",o:["The operating line shifts towards the equilibrium curve","The operating line shifts away from the equilibrium curve","The concentration of the absorbed species increases in the exit liquid stream","The operating line does not shift"],a:1},
+ {q:"According to penetration theory of mass transfer, the mass transfer coefficient k varies with diffusion coefficient D as:",o:["D⁰","D⁻¹ᐟ²","D¹ᐟ²","D³ᐟ²"],a:2}
+],
+2010:[
+ {q:"The ratio of the thermal boundary layer thickness to the concentration boundary layer thickness is proportional to:",o:["Nu","Le (Lewis number)","Sh","Pr"],a:1},
+ {q:"Water is used to absorb ammonia in a single-stage contactor. If the stage efficiency is 50%, the outlet gas mole ratio y is:",o:["1/12","1/6","1/4","1/3"],a:0},
+ {q:"A gas mixture is in contact with a liquid. For a highly soluble component, which concentration profile indicates liquid-film control?",o:["Sharp curvature on gas side, gentle liquid slope","Gentle gas-side curvature, sharp curvature confined to liquid side","Symmetric sharp curvature","No gradient on either side"],a:1}
+],
+2011:[
+ {q:"Simultaneous heat and mass transfer occur over a flat plate. The concentration boundary layer coincides with the thermal boundary layer when:",o:["Sc = Nu","Sh = Nu","Sh = Pr","Sc = Pr"],a:3},
+ {q:"Ammonia evaporates from a partially filled bottle into stagnant air. Which is correct?",o:["N1 = constant, N2 = 0, J1 + J2 = 0","N1 + N2 = 0, J1 + J2 = 0","N1 + N2 = 0, J1 = constant, J2 = 0","N1 = constant, N2 = 0, J1 = constant, J2 = 0"],a:0}
+],
+2012:[
+ {q:"For which combination does absorption become gas-film controlled?",o:["P and Q","P and R","P and S","Q and R"],a:1},
+ {q:"A study of flow through a pipe made of a sparingly soluble solid uses Sh=0.025 Re^0.6 Sc^0.33. If velocity and diameter are both doubled, the new mass transfer coefficient is:",o:["1.15 mm/s","2.00 mm/s","0.75 mm/s","1.50 mm/s"],a:0}
+],
+2013:[
+ {q:"The packing of an absorption tower is replaced. Height and inlet conditions are unchanged. If NTU is lower with the new packing, the new tower will:",o:["Have a higher rate of absorption","Have a lower rate of absorption","Have the same rate","Have a lower height of transfer unit"],a:1}
+],
+2014:[
+ {q:"Which statement is correct for surface renewal theory?",o:["Mass transfer takes place at steady state","Mass transfer takes place at unsteady state","Contact time is the same for all liquid elements","Mass transfer depends only on film resistance"],a:1},
+ {q:"Assuming gas and liquid mass transfer coefficients are comparable, absorption of CO₂ into aqueous diethanolamine is controlled by:",o:["Gas phase resistance","Liquid phase resistance","Both gas and liquid phase resistances","Composition of reformer gas"],a:0},
+ {q:"Packed towers are preferred for gas-liquid mass transfer with foaming liquid because:",o:["High liquid-to-gas ratios are best handled","Continuous contact of gas and liquid takes place","They use random packing","Gas is not bubbled through a liquid pool"],a:3}
+],
+2015:[
+ {q:"For equimolar counter diffusion in a binary mixture, which is true?",o:["NA+NB=0 and JA+JB≠0","NA+NB≠0 and JA+JB=0","NA+NB≠0 and JA+JB≠0","NA+NB=0 and JA+JB=0"],a:3},
+ {q:"A spherical naphthalene ball sublimates in stagnant air. D=1.1×10⁻⁶ m²/s. Compute mass transfer coefficient (×10⁻³ m/s).",nat:1.1,tol:.1},
+ {q:"Benzene is absorbed in wash-oil in a countercurrent absorber. Find absorption factor A.",nat:1.02,tol:.05}
+],
+2017:[
+ {q:"For steady mass transfer from gas to liquid, if (xAi−xAL)/(yAG−yAi) is very close to zero, the mass transfer resistance is:",o:["Negligible in gas phase only","Negligible in liquid phase only","Negligible in both phases","Considerable in both phases"],a:1}
+],
+2018:[
+ {q:"According to surface renewal theory, the unit of fractional rate of surface renewal is:",o:["m²s⁻²","m²s⁻¹","ms⁻¹","s⁻¹"],a:3},
+ {q:"For absorption of H₂S into aqueous alkanolamine solution, the liquid-phase mass transfer resistance is:",o:["Significantly higher than gas phase","Negligible compared to gas phase","Equal to gas phase","Dependent on gas-phase resistance"],a:1}
+],
+2019:[
+ {q:"The correct Colburn j-factor expression for mass transfer is:",o:["Sh / [(Re)(Sc)^(1/3)]","Sh / [(Re)²(Sc)]","Sh / [(Re)^(1/2)(Sc)^(1/3)]","Sh / [(Re)(Sc)]"],a:0}
+],
+2020:[
+ {q:"Pure gas P is absorbed into a liquid and reacts irreversibly in the liquid film. Which concentration profile is expected?",o:["Linear decrease to zero at bulk boundary","Exponentially decaying, concave-down profile","Concave-up profile","Step change"],a:1}
+],
+2021:[
+ {q:"In reverse osmosis, for equilibrium to prevail, the general criterion is:",o:["P1 + π1 = P2 + π2","P1 − π1 = P2 − π2","P1 = P2","π1 = π2"],a:1},
+ {q:"For a ternary extraction diagram, which statement is correct among the given options?",o:["Y represents extract at minimum solvent","Extract has higher solute concentration than raffinate","Maximum solvent is required at W","U represents raffinate at M"],a:1}
+],
+2023:[
+ {q:"A liquid containing dissolved gas is stripped countercurrently using pure carrier gas. Under dilute conditions, the minimum number of ideal stages required is:",nat:3,tol:.4},
+ {q:"For gas A diffusing through stagnant B, with bulk gas mole fraction 0.2 and interface mole fraction 0.1, the ratio NA,UMD/NA,EMD is:",nat:1.17,tol:.05}
+],
+2024:[
+ {q:"For steady unidirectional diffusion through a slab, Ctotal=100 mol/m³, xA,left=0.8, xA,right=0.2, DAB=1×10⁻⁵ m²/s. The molar flow rate of A is:",o:["6×10⁻⁴ mol/s","6×10⁻⁶ mol/s","3×10⁻⁶ mol/s","3×10⁻⁴ mol/s"],a:0},
+ {q:"A vapour-liquid mixture obeys Raoult's law. Vapour pressure of A is half that of B; vapour concentrations are 3 and 6 mol/m³. At equilibrium, CA(liquid)/CB(liquid) is:",o:["1.0","0.5","2.0","1.5"],a:0},
+ {q:"Which statement is correct for gas-liquid contactors?",o:["Tray towers are more suitable for foaming systems","Tray towers are preferred where frequent cleaning is required","Loading-region gas flow is greater than flooding-region gas flow","Flooding can never occur in counter-current contact"],a:1}
+],
+2025:[
+ {q:"Schmidt number is defined as:",o:["Mass diffusivity / thermal diffusivity","Momentum diffusivity / mass diffusivity","Momentum diffusivity / thermal diffusivity","Thermal diffusivity / mass diffusivity"],a:1},
+ {q:"Which statement is NOT correct with respect to mass transfer theories?",o:["Film theory: k ∝ Dv","Penetration theory: k ∝ Dv^(1/3)","Surface renewal theory: k ∝ Dv^(1/2)","Boundary layer theory: k ∝ Dv^(2/3)"],a:1},
+ {q:"Oil is extracted from mustard seeds using hexane. The hexane-free cake contains 1 wt% oil. The percentage oil recovery in hexane is:",nat:96,tol:1}
+]
+};
+
+const mtYears = Object.keys(MT).map(Number);
+const mtYearSelect=document.getElementById('mtYear');
+mtYears.forEach(y=>{const o=document.createElement('option');o.value=y;o.textContent=y;mtYearSelect.appendChild(o);});
+let mtSet=[], mtIdx=0, mtAns=[], mtLastYear=null;
+
+function mtShowHome(){
+  document.getElementById('mtQuiz').classList.add('hidden');
+  document.getElementById('mtResult').classList.add('hidden');
+  document.getElementById('mtSummary').classList.remove('hidden');
+}
+function mtStart(set,label){
+  mtSet=set; mtIdx=0; mtAns=Array(set.length).fill(null);
+  document.getElementById('mtLabel').textContent=label;
+  document.getElementById('mtSummary').classList.add('hidden');
+  document.getElementById('mtResult').classList.add('hidden');
+  document.getElementById('mtQuiz').classList.remove('hidden');
+  mtRender();
+  document.getElementById('mtQuiz').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function mtRender(){
+  const q=mtSet[mtIdx];
+  document.getElementById('mtCount').textContent=(mtIdx+1)+' / '+mtSet.length;
+  document.getElementById('mtProgress').style.width=((mtIdx+1)/mtSet.length*100)+'%';
+  document.getElementById('mtQYear').textContent='GATE '+(mtLastYear||'PYQ')+' • 1 MARK';
+  document.getElementById('mtQuestion').textContent=q.q;
+  const opts=document.getElementById('mtOptions'); opts.innerHTML='';
+  const nat=document.getElementById('mtNat'); nat.classList.add('hidden'); nat.value='';
+  if(q.nat!==undefined){
+    nat.classList.remove('hidden');
+    nat.value=mtAns[mtIdx]??'';
+    nat.oninput=()=>{mtAns[mtIdx]=nat.value===''?null:Number(nat.value);document.getElementById('mtNext').disabled=nat.value==='';};
+  }else{
+    q.o.forEach((text,i)=>{
+      const b=document.createElement('button');b.className='mt-option';b.textContent=String.fromCharCode(65+i)+') '+text;
+      if(mtAns[mtIdx]===i)b.classList.add('selected');
+      b.onclick=()=>{mtAns[mtIdx]=i;document.querySelectorAll('.mt-option').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');document.getElementById('mtNext').disabled=false;};
+      opts.appendChild(b);
+    });
+  }
+  document.getElementById('mtNext').disabled=mtAns[mtIdx]===null;
+  document.getElementById('mtNext').textContent=mtIdx===mtSet.length-1?'Finish':'Next';
+}
+function mtCorrect(q,a){
+  if(a===null||a===undefined||a==='')return false;
+  if(q.nat!==undefined)return Math.abs(Number(a)-q.nat)<=q.tol;
+  return a===q.a;
+}
+function mtFinish(){
+  let score=0; mtSet.forEach((q,i)=>{if(mtCorrect(q,mtAns[i]))score++;});
+  document.getElementById('mtQuiz').classList.add('hidden');
+  document.getElementById('mtResult').classList.remove('hidden');
+  document.getElementById('mtScore').textContent=score+' / '+mtSet.length;
+  document.getElementById('mtScoreText').textContent=Math.round(score/mtSet.length*100)+'% correct';
+  document.getElementById('mtReview').innerHTML=mtSet.map((q,i)=>{
+    const ok=mtCorrect(q,mtAns[i]);
+    const correct=q.nat!==undefined?q.nat:String.fromCharCode(65+q.a)+') '+q.o[q.a];
+    return '<div class="mt-review"><b>Q'+(i+1)+'.</b> '+q.q+'<br><span class="'+(ok?'mt-ok':'mt-bad')+'">'+(ok?'Correct':'Incorrect')+'</span> · Your answer: '+(mtAns[i]??'Not answered')+(!ok?' · Correct: '+correct:'')+'</div>';
+  }).join('');
+}
+document.getElementById('mtStart').onclick=()=>{mtLastYear=Number(mtYearSelect.value);mtStart(MT[mtLastYear],'Mass Transfer • '+mtLastYear+' • 1 Mark');};
+document.getElementById('mtAll').onclick=()=>{
+  mtLastYear='2000–2025';
+  mtStart(mtYears.flatMap(y=>MT[y].map(q=>({...q,_year:y}))).map(q=>q),'Mass Transfer • All Available Years • 1 Mark');
+};
+document.getElementById('mtNext').onclick=()=>{if(mtIdx<mtSet.length-1){mtIdx++;mtRender();}else mtFinish();};
+document.getElementById('mtQuit').onclick=mtShowHome;
+document.getElementById('mtBack').onclick=mtShowHome;
+document.getElementById('mtRetry').onclick=()=>mtStart(mtSet,'Mass Transfer • '+mtLastYear+' • 1 Mark');
+const oldMtRender=mtRender;
+mtRender=function(){
+  oldMtRender();
+  const q=mtSet[mtIdx];
+  const year=q._year||mtLastYear;
+  document.getElementById('mtQYear').textContent='GATE '+year+' • 1 MARK';
+};
+mtShowHome();
+
+</script>
+</body>
+</html>
